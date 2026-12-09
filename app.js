@@ -106,9 +106,9 @@ function trofeu(tam) {
 }
 const palco = (filho) => el('div', { class: 'palco' }, filho); // raios de luz girando atrás
 
-function polaroide(extra) {
+function polaroide(foto = 'img/resenha.jpg', extra) {
   return el('figure', { class: 'polaroide' + (extra ? ' ' + extra : '') },
-    el('img', { src: 'img/resenha.jpg', alt: 'Foto da galera da resenha', decoding: 'async' }),
+    el('img', { src: foto, alt: 'Foto da galera da resenha', decoding: 'async' }),
     el('figcaption', {}, 'a resenha ✨'));
 }
 
@@ -543,7 +543,7 @@ function telaSalaTelao() {
     const qr = qrcode(0, 'M');
     qr.addData(link);
     qr.make();
-    c.append(topoH(), el('div', { class: 'tela larga sala-telao' },
+    c.append(topoH(), el('div', { class: 'tela larga sala-telao com-foto' },
       el('div', { class: 'qr entra', html: qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true, alt: 'QR code para entrar' }) }),
       el('div', { class: 'pilha entra', style: '--i:1' },
         el('div', { class: 'rotulo' }, 'Aponte a câmera do celular para o QR code'),
@@ -560,7 +560,8 @@ function telaSalaTelao() {
           el('button', { class: 'botao discreto', onclick: () => { vistaH = 'perguntas'; desenharH(); } }, '✏️ Perguntas'),
           el('span', { class: 'espaco' }),
           el('span', { class: 'suave', id: 'dica-comecar' }),
-          el('button', { class: 'botao grande', id: 'comecar', onclick: comecar }, 'Começar quiz ▶')))));
+          el('button', { class: 'botao grande', id: 'comecar', onclick: comecar }, 'Começar quiz ▶'))),
+      el('div', { class: 'slot-foto' }, polaroide('img/telao.jpg', 'foto-telao'))));
   }, (c) => {
     $('#qtd-pessoas', c).textContent = 'Na sala · ' + H.jogadores.length;
     preencherPessoas($('#pessoas', c), H.jogadores, { tirar });

@@ -357,10 +357,20 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
 .inicio-foto { display: grid; place-items: center; }
 .inicio-conteudo { max-width: 500px; width: 100%; justify-self: center; }
 
+/* telão da sala: QR | informações | foto */
+.sala-telao.com-foto { grid-template-columns: minmax(260px, 400px) 1fr minmax(220px, 300px); }
+.slot-foto { display: grid; justify-items: center; padding-top: 18px; }
+.polaroide.foto-telao img { aspect-ratio: 860 / 1600; max-height: 62vh; }
+
+@media (max-width: 1200px) {
+  .sala-telao.com-foto { grid-template-columns: minmax(260px, 400px) 1fr; }
+  .slot-foto { grid-column: 1 / -1; }
+}
 @media (max-width: 860px) {
   .inicio { grid-template-columns: 1fr; gap: 30px; min-height: 0; }
   .inicio-foto { order: 2; }
   .polaroide { width: min(72vw, 270px); }
+  .sala-telao.com-foto { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
