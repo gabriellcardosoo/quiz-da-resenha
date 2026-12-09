@@ -88,22 +88,40 @@ function montar(chave, construir, atualizar) {
   if (atualizar) atualizar(app);
 }
 
-let trofeuN = 0;
-function trofeu(tam) {
-  const g = 'ouro' + (++trofeuN);
-  return el('div', { html:
-    `<svg class="trofeu" width="${tam}" height="${tam}" viewBox="0 0 120 120" aria-hidden="true">
-      <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#b07c00"/>
-      </linearGradient></defs>
-      <path d="M36 26H22c0 15 7 24 18 26M84 26h14c0 15-7 24-18 26" fill="none" stroke="url(#${g})" stroke-width="7" stroke-linecap="round"/>
-      <path d="M33 14h54v26c0 18-12 31-27 33-15-2-27-15-27-33z" fill="url(#${g})"/>
-      <path d="M45 22v16c0 9 4 17 11 21" fill="none" stroke="#fff8d8" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-      <rect x="53" y="72" width="14" height="14" fill="url(#${g})"/>
-      <rect x="38" y="85" width="44" height="10" rx="3" fill="url(#${g})"/>
-      <rect x="31" y="95" width="58" height="12" rx="3" fill="#7a5600"/>
-    </svg>` });
+// Garrafa de vodka Slova (desenho). "alto" é a altura em pixels; mini = versão pequena para textos.
+let garrafaN = 0;
+function svgGarrafa(alto, classe) {
+  const n = ++garrafaN;
+  const largo = Math.round(alto * 70 / 130);
+  return `<svg class="${classe}" width="${largo}" height="${alto}" viewBox="0 0 70 130" aria-hidden="true">
+      <defs>
+        <linearGradient id="vidro${n}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#eaf7ff" stop-opacity=".95"/><stop offset=".5" stop-color="#b4d8ee" stop-opacity=".8"/><stop offset="1" stop-color="#f2fbff" stop-opacity=".95"/>
+        </linearGradient>
+        <linearGradient id="liquido${n}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#bfe1f5"/>
+        </linearGradient>
+        <linearGradient id="tampa${n}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8e0f22"/><stop offset=".45" stop-color="#e2324a"/><stop offset="1" stop-color="#8e0f22"/>
+        </linearGradient>
+      </defs>
+      <rect x="25" y="2" width="20" height="15" rx="2.5" fill="url(#tampa${n})"/>
+      <path d="M29 4v11M33 4v11M37 4v11M41 4v11" stroke="#000" stroke-opacity=".18" stroke-width="1.1"/>
+      <rect x="24" y="15.5" width="22" height="4" rx="1.5" fill="#d9dee6"/>
+      <path d="M27 19V38C27 46 8 48 8 58V118Q8 127 17 127H53Q62 127 62 118V58C62 48 43 46 43 38V19Z"
+        fill="url(#vidro${n})" stroke="#9cc9e3" stroke-width="1.5"/>
+      <path d="M11 64H59V117Q59 124 52 124H18Q11 124 11 117Z" fill="url(#liquido${n})" opacity=".65"/>
+      <rect x="11" y="73" width="48" height="36" rx="3" fill="#fff" stroke="#ffd34d" stroke-width="1.5"/>
+      <rect x="11" y="73" width="48" height="7" rx="3" fill="#c8102e"/>
+      <text x="35" y="97" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="12.5" fill="#c8102e">SLOVA</text>
+      <text x="35" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="5.2" letter-spacing="1.6" fill="#1a1440">VODKA</text>
+      <path d="M14 62V116" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <path d="M30 21V36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <path d="M55 41l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#fff"/>
+    </svg>`;
 }
+const garrafa = (alto) => el('div', { html: svgGarrafa(alto, 'garrafa') });
+const garrafaMini = () => el('span', { class: 'garrafa-mini', html: svgGarrafa(26, 'garrafa-mini-svg') });
 const palco = (filho) => el('div', { class: 'palco' }, filho); // raios de luz girando atrás
 
 function polaroide(foto = 'img/resenha.jpg', extra) {
@@ -262,7 +280,7 @@ function telaInicio() {
   const banco = guardar.ler('quiz_perguntas', null);
   app.replaceChildren(el('div', { class: 'tela inicio' }, el('div', { class: 'inicio-foto entra', style: '--i:3' }, polaroide()),
     el('div', { class: 'inicio-conteudo centro pilha' },
-    el('div', { class: 'entra' }, trofeu(110)),
+    el('div', { class: 'entra' }, garrafa(150)),
     el('div', { class: 'rotulo entra', style: '--i:1' }, 'Perguntas no telão, respostas no celular'),
     el('h1', { class: 'titulo-grande dourado entra', style: '--i:1' }, 'Quiz da Resenha'),
     el('form', { class: 'cartao pilha entra', style: 'text-align:left;--i:2', onsubmit: (e) => { e.preventDefault(); criarSala(); } },
@@ -517,7 +535,7 @@ function telaCheia() {
 }
 function topoH() {
   return el('div', { class: 'topo larga' },
-    el('span', { class: 'marca' }, '🏆 ' + H.titulo),
+    el('span', { class: 'marca' }, garrafaMini(), el('span', { class: 'marca-txt' }, H.titulo)),
     statusEl(),
     el('span', { class: 'espaco' }),
     el('span', { class: 'suave pequeno' }, 'Sala ' + H.codigo),
@@ -580,7 +598,7 @@ function telaEditor() {
         el('label', { class: 'rotulo', for: 'titulo' }, 'Nome do quiz'),
         el('input', { id: 'titulo', class: 'campo', maxlength: 60, value: H.titulo, oninput: (e) => {
           H.titulo = limparTitulo(e.target.value) || 'Quiz da Resenha';
-          document.querySelectorAll('.marca').forEach((m) => { m.textContent = '🏆 ' + H.titulo; });
+          document.querySelectorAll('.marca-txt').forEach((m) => { m.textContent = H.titulo; });
           salvarPerguntas(); publicarLogo();
         } })),
       el('div', { class: 'rotulo' }, 'Perguntas: escreva as respostas e marque qual é a certa'),
@@ -674,7 +692,7 @@ async function carregarPerguntas(e) {
     if (typeof d?.titulo === 'string' && limparTitulo(d.titulo)) {
       H.titulo = limparTitulo(d.titulo);
       $('#titulo').value = H.titulo;
-      document.querySelectorAll('.marca').forEach((m) => { m.textContent = '🏆 ' + H.titulo; });
+      document.querySelectorAll('.marca-txt').forEach((m) => { m.textContent = H.titulo; });
     }
     salvarPerguntas(); desenharEditor(); publicarLogo();
     avisar('Perguntas carregadas!');
@@ -740,7 +758,7 @@ function telaRespostaTelao() {
         : 'Ninguém acertou essa! 😅'),
       el('div', { class: 'rodape-telao' },
         el('span', { class: 'espaco' }),
-        el('button', { class: 'botao grande', onclick: proxima }, ultima ? 'Ver quem mais acertou 🏆' : 'Próxima pergunta →'))));
+        el('button', { class: 'botao grande', onclick: proxima }, ultima ? ['Ver quem mais acertou ', garrafaMini()] : 'Próxima pergunta →'))));
     requestAnimationFrame(() => requestAnimationFrame(() => {
       c.querySelectorAll('.preenche').forEach((p) => { p.style.width = p.dataset.w + '%'; });
     }));
@@ -758,7 +776,7 @@ function telaFinalTelao() {
       setTimeout(() => confete('chuva', 160), 1300);
     }
     c.append(topoH(), el('div', { class: 'tela media centro pilha' },
-    palco(trofeu(130)),
+    palco(garrafa(170)),
     el('div', { class: 'rotulo' }, 'Quem mais acertou'),
     el('div', { class: 'vencedor' + (primeiros.length ? ' brilho' : '') },
       primeiros.length ? juntarNomes(primeiros.map((j) => j.nome)) : 'Ninguém pontuou 😅'),
@@ -773,7 +791,7 @@ function telaFinalTelao() {
 
 function telaSemAcesso() {
   app.replaceChildren(el('div', { class: 'tela estreita centro pilha' },
-    trofeu(90),
+    garrafa(110),
     el('h2', {}, 'Este link é de quem apresenta'),
     el('p', { class: 'suave' }, `Ele só funciona no aparelho que criou a sala ${SALA}.`),
     el('div', { class: 'linha', style: 'justify-content:center' },
@@ -906,7 +924,7 @@ function desenharC() {
 
 function telaConectando() {
   montar('c-conectando', (c) => c.append(el('div', { class: 'tela estreita centro pilha' },
-    trofeu(90),
+    garrafa(110),
     el('h2', {}, `Procurando a sala ${SALA}…`),
     el('p', { class: 'suave' }, 'Só um instante.'))));
 }
@@ -927,7 +945,7 @@ function telaNaoAchou() {
 
 function telaEntrar() {
   montar('c-entrar', (c) => c.append(el('div', { class: 'tela estreita centro pilha' },
-    trofeu(90),
+    garrafa(110),
     el('div', { class: 'rotulo' }, 'Você foi convidado(a) para'),
     el('h1', { class: 'titulo-grande dourado', id: 'titulo-sala' }),
     el('form', { class: 'cartao pilha', style: 'text-align:left', onsubmit: entrar },
@@ -945,7 +963,7 @@ function telaEntrar() {
 
 function telaEntrando() {
   montar('c-entrando', (c) => c.append(el('div', { class: 'tela estreita centro pilha' },
-    trofeu(90),
+    garrafa(110),
     el('h2', {}, 'Entrando na sala…'),
     el('p', { class: 'suave' }, 'Só um instante.'),
     rodapeC())));
@@ -1032,10 +1050,10 @@ function telaFinalC() {
   montar('c-final-' + E.rodada, (c) => {
     if (ganhou) confete('canhao', 140);
     c.append(el('div', { class: 'tela estreita centro pilha' },
-    palco(trofeu(100)),
+    palco(garrafa(130)),
     el('div', { class: 'rotulo' }, E.titulo),
     el('h2', { class: 'dourado', style: 'font-size:2.2rem' },
-      ganhou ? (empatado ? 'Você ganhou (empatado)! 🏆' : 'Você ganhou! 🏆') : `Você ficou em ${eu1.pos}º lugar` + (empatado ? ' (empatado)' : '')),
+      ganhou ? [empatado ? 'Você ganhou (empatado)! ' : 'Você ganhou! ', garrafaMini()] : `Você ficou em ${eu1.pos}º lugar` + (empatado ? ' (empatado)' : '')),
     el('p', { class: 'suave' }, `${plural(eu1.pontos, 'acerto', 'acertos')} de ${E.total}`),
     listaRanking(lista, E.total, eu.id, 10),
     rodapeC()));

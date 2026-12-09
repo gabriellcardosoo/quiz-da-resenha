@@ -80,7 +80,9 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; margin: 0; line-heigh
 select.campo { width: auto; }
 .campo-codigo { text-transform: uppercase; letter-spacing: .25em; font-weight: 700; text-align: center; }
 
-.trofeu { display: block; margin: 0 auto; filter: drop-shadow(0 10px 30px rgba(255, 196, 0, .35)); }
+.garrafa { display: block; margin: 0 auto; filter: drop-shadow(0 10px 28px rgba(150, 210, 255, .45)) drop-shadow(0 0 14px rgba(255, 211, 77, .25)); }
+.garrafa-mini { display: inline-block; line-height: 0; vertical-align: -.3em; margin: 0 .15em; }
+.topo .marca { display: inline-flex; align-items: center; gap: 6px; }
 
 /* aviso que aparece embaixo */
 .aviso {
@@ -312,7 +314,7 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
 @keyframes pulsaAvatar { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 211, 77, .5); } 50% { box-shadow: 0 0 0 18px rgba(255, 211, 77, 0); } }
 
 /* troféu flutuando com raios de luz atrás */
-.trofeu { animation: boia 3s ease-in-out infinite alternate; }
+.garrafa { animation: boia 3s ease-in-out infinite alternate; }
 @keyframes boia { to { transform: translateY(-8px); } }
 .palco { position: relative; isolation: isolate; display: grid; place-items: center; }
 .palco::before {
