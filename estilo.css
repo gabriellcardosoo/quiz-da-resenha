@@ -33,7 +33,7 @@ button { cursor: pointer; }
 a { color: var(--ouro); }
 :focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
-#app { padding: 20px 16px 48px; }
+#app { padding: 20px 16px 48px; opacity: 1; transition: opacity .2s; }
 .tela { margin: 0 auto; }
 .estreita { max-width: 520px; }
 .media { max-width: 900px; }

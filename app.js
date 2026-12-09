@@ -108,7 +108,7 @@ const palco = (filho) => el('div', { class: 'palco' }, filho); // raios de luz g
 
 function polaroide(foto = 'img/resenha.jpg', extra) {
   return el('figure', { class: 'polaroide' + (extra ? ' ' + extra : '') },
-    el('img', { src: foto, alt: 'Foto da galera da resenha', decoding: 'async' }),
+    el('img', { src: foto + '?v=' + (window.VERSAO_QUIZ || ''), alt: 'Foto da galera da resenha', decoding: 'async' }),
     el('figcaption', {}, 'a resenha ✨'));
 }
 
