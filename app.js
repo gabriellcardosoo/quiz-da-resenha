@@ -509,7 +509,7 @@ function validar() {
 function comecar() {
   const { jogo, erro } = validar();
   if (erro) return avisar('Falta arrumar as perguntas. ' + erro);
-  if (!H.jogadores.length) return avisar('Ninguém entrou ainda. Mostre o QR code para a galera.');
+  // dá para começar com a sala vazia (jogar sozinho / testar); quem chegar depois ainda entra
   H.jogo = jogo;
   H.respostas = {};
   H.rodada = (H.rodada || 0) + 1;
@@ -610,7 +610,7 @@ function telaSalaTelao() {
     const { jogo, erro } = validar();
     $('#comecar', c).classList.toggle('pulsa', !erro && H.jogadores.length > 0);
     $('#dica-comecar', c).textContent = erro ? 'Falta arrumar as perguntas'
-      : !H.jogadores.length ? 'Esperando a galera entrar…' : plural(jogo.length, 'pergunta pronta', 'perguntas prontas');
+      : !H.jogadores.length ? 'Ninguém entrou ainda · dá pra começar sozinho' : plural(jogo.length, 'pergunta pronta', 'perguntas prontas');
   });
 }
 
