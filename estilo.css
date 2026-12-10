@@ -1,4 +1,4 @@
-/* Quiz da Resenha: noite azul + dourado */
+/* Quiz do CAPS: noite azul + dourado */
 :root {
   --fundo: #0d0826;
   --painel: rgba(255, 255, 255, .06);
@@ -353,6 +353,8 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
   transform: translateX(-50%) rotate(3deg); background: rgba(255, 236, 170, .78); box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 @keyframes balanca { from { transform: rotate(-4deg); } to { transform: rotate(-1.5deg) translateY(-8px); } }
+.polaroide figcaption { padding: 0 8px; white-space: nowrap; }
+.polaroide figcaption.longa { font-size: 1.5rem; bottom: 12px; }
 
 /* página inicial: foto de um lado, entrar do outro */
 .inicio { max-width: 1060px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; min-height: calc(100vh - 68px); }

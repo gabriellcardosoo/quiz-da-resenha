@@ -1,13 +1,16 @@
 'use strict';
 /*
-  Quiz da Resenha
+  Quiz do CAPS
   Página estática, sem banco de dados. O navegador de quem apresenta guarda o jogo e mostra o telão;
   os celulares conversam com ele por um servidor público de mensagens (MQTT pela internet).
   A resposta certa só sai do computador de quem apresenta na hora de revelar.
 */
 
 const SERVIDORES = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
-const PREFIXO = 'quiz-da-resenha/v1/';
+const PREFIXO = 'quiz-da-resenha/v1/'; // nome interno das mensagens: não mudar, senão quem está com a versão antiga não se acha
+const NOME = 'Quiz do CAPS';
+// quem já usou o site antes tem o nome velho guardado no navegador: vira o nome novo
+const nomeDoQuiz = (t) => (!t || t === 'Quiz da Resenha' ? NOME : t);
 const LETRAS = 'ABCDEF';
 const MAX_RESPOSTAS = 6;
 const TEMPOS = [10, 15, 20, 30, 45, 60, 90];
@@ -129,10 +132,20 @@ const fotoUrl = (foto) => foto + '?v=' + (window.VERSAO_QUIZ || '');
 function preCarregarFotos(...fotos) {
   for (const foto of fotos) { const img = new Image(); img.decoding = 'async'; img.src = fotoUrl(foto); }
 }
+// Legenda escrita embaixo de cada foto (a brincadeira de cada uma).
+const LEGENDAS = {
+  'img/resenha.jpg': 'o 8º membro do BTS 💜',
+  'img/telao.jpg': 'O amor é lindo 💋💕',
+  'img/entrar.jpg': 'Babado 👀🔥',
+  'img/espera.jpg': 'Pirua 💅😛',
+  'img/resposta.jpg': 'Louca de stella 🍺🥴',
+  'img/final.jpg': 'Sei nem oque falar 😂🎉',
+};
 function polaroide(foto = 'img/resenha.jpg', extra) {
+  const legenda = LEGENDAS[foto] || 'a resenha ✨';
   return el('figure', { class: 'polaroide' + (extra ? ' ' + extra : '') },
     el('img', { src: fotoUrl(foto), alt: 'Foto da galera da resenha', decoding: 'async' }),
-    el('figcaption', {}, 'a resenha ✨'));
+    el('figcaption', { class: legenda.length > 18 ? 'longa' : '' }, legenda));
 }
 const fotoCelular = (foto, extra) => el('div', { class: 'foto-cel' }, polaroide(foto, extra));
 
@@ -288,10 +301,10 @@ function telaInicio() {
     el('div', { class: 'inicio-conteudo centro pilha' },
     el('div', { class: 'entra' }, garrafa(150)),
     el('div', { class: 'rotulo entra', style: '--i:1' }, 'Perguntas no telão, respostas no celular'),
-    el('h1', { class: 'titulo-grande dourado entra', style: '--i:1' }, 'Quiz da Resenha'),
+    el('h1', { class: 'titulo-grande dourado entra', style: '--i:1' }, NOME),
     el('form', { class: 'cartao pilha entra', style: 'text-align:left;--i:2', onsubmit: (e) => { e.preventDefault(); criarSala(); } },
       el('label', { class: 'rotulo', for: 'nome-quiz' }, 'Nome do quiz'),
-      el('input', { id: 'nome-quiz', class: 'campo', maxlength: 60, value: banco?.titulo || 'Quiz da Resenha' }),
+      el('input', { id: 'nome-quiz', class: 'campo', maxlength: 60, value: nomeDoQuiz(banco?.titulo) }),
       el('button', { class: 'botao bloco', id: 'criar', type: 'submit' }, 'Criar sala (sou quem apresenta)'),
       temUltima ? el('p', { class: 'pequeno suave centro', style: 'margin-bottom:0' }, 'ou ',
         el('a', { href: `?sala=${ultima.codigo}&s=${ultima.servidor}&apresentador=1` }, 'voltar para a sala ' + ultima.codigo)) : null),
@@ -310,7 +323,7 @@ function telaInicio() {
 async function criarSala() {
   const b = $('#criar');
   b.disabled = true; b.textContent = 'Conectando…';
-  const titulo = limparTitulo($('#nome-quiz').value) || 'Quiz da Resenha';
+  const titulo = nomeDoQuiz(limparTitulo($('#nome-quiz').value));
   let servidor = -1;
   for (let i = 0; i < SERVIDORES.length && servidor < 0; i++) if (await testarServidor(i)) servidor = i;
   if (servidor < 0) {
@@ -366,7 +379,8 @@ function salvarPerguntas() {
 function iniciarApresentador() {
   H = guardar.ler('quiz_sala_' + SALA, null);
   if (!H) return telaSemAcesso();
-  H.perguntas = (Array.isArray(H.perguntas) ? H.perguntas : []).map(normalizarPergunta);
+  H.titulo = nomeDoQuiz(H.titulo);
+  H.perguntas =(Array.isArray(H.perguntas) ? H.perguntas : []).map(normalizarPergunta);
   if (!H.perguntas.length) H.perguntas.push(perguntaNova());
   for (const k of ['jogo', 'jogadores', 'fora']) if (!Array.isArray(H[k])) H[k] = [];
   if (!H.respostas || typeof H.respostas !== 'object') H.respostas = {};
@@ -603,7 +617,7 @@ function telaEditor() {
       el('div', { class: 'cartao pilha' },
         el('label', { class: 'rotulo', for: 'titulo' }, 'Nome do quiz'),
         el('input', { id: 'titulo', class: 'campo', maxlength: 60, value: H.titulo, oninput: (e) => {
-          H.titulo = limparTitulo(e.target.value) || 'Quiz da Resenha';
+          H.titulo = limparTitulo(e.target.value) || NOME;
           document.querySelectorAll('.marca-txt').forEach((m) => { m.textContent = H.titulo; });
           salvarPerguntas(); publicarLogo();
         } })),

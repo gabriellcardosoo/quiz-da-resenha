@@ -1,4 +1,4 @@
-# Quiz da Resenha: como usar
+# Quiz do CAPS: como usar
 
 ## Antes da festa
 1. Abra o link do quiz no computador que vai para o telão.
