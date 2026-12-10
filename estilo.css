@@ -371,6 +371,9 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
 .lado-foto { display: grid; justify-items: center; padding-top: 18px; }
 .polaroide.foto-lado { width: min(100%, 300px, 40vh); animation-name: balancaDir; }
 @keyframes balancaDir { from { transform: rotate(4deg); } to { transform: rotate(1.5deg) translateY(-8px); } }
+/* cadastrar perguntas: a lista pode ser comprida, a foto acompanha ao descer a página */
+.editor-lado { max-width: 1300px; align-items: start; }
+.editor-lado .lado-foto { position: sticky; top: 24px; }
 
 /* celular (entrar e esperando): foto no meio da tela */
 .foto-cel { display: grid; justify-items: center; padding: 18px 0 8px; }
@@ -380,6 +383,7 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
 @media (max-width: 1100px) {
   .com-lado { grid-template-columns: 1fr; }
   .lado-foto { padding-top: 34px; }
+  .editor-lado .lado-foto { position: static; }
 }
 @media (max-width: 1200px) {
   .sala-telao.com-foto { grid-template-columns: minmax(260px, 400px) 1fr; }

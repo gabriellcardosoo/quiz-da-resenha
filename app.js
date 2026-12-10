@@ -140,6 +140,7 @@ const LEGENDAS = {
   'img/espera.jpg': 'Pirua 💅😛',
   'img/resposta.jpg': 'Louca de stella 🍺🥴',
   'img/final.jpg': 'Sei nem oque falar 😂🎉',
+  'img/perguntas.jpg': 'Gostosa 🔥💦',
 };
 function polaroide(foto = 'img/resenha.jpg', extra) {
   const legenda = LEGENDAS[foto] || 'a resenha ✨';
@@ -612,7 +613,7 @@ function telaSalaTelao() {
 
 function telaEditor() {
   montar('h-editor', (c) => {
-    c.append(topoH(), el('div', { class: 'tela media pilha' },
+    c.append(topoH(), el('div', { class: 'tela larga com-lado editor-lado' }, el('div', { class: 'pilha' },
       el('div', { class: 'alerta ouro' }, '🙈 Aqui aparecem as respostas certas. Não deixe esta tela no telão.'),
       el('div', { class: 'cartao pilha' },
         el('label', { class: 'rotulo', for: 'titulo' }, 'Nome do quiz'),
@@ -635,7 +636,8 @@ function telaEditor() {
       el('div', { class: 'linha' },
         el('span', { class: 'suave', id: 'erro-editor' }),
         el('span', { class: 'espaco' }),
-        el('button', { class: 'botao grande', onclick: () => { vistaH = 'telao'; desenharH(); } }, 'Pronto: mostrar a sala ▶'))));
+        el('button', { class: 'botao grande', onclick: () => { vistaH = 'telao'; desenharH(); } }, 'Pronto: mostrar a sala ▶'))),
+      el('div', { class: 'lado-foto' }, polaroide('img/perguntas.jpg', 'foto-lado'))));
     desenharEditor();
   }, (c) => { $('#erro-editor', c).textContent = validar().erro || ''; });
 }
@@ -1091,5 +1093,5 @@ if (typeof mqtt === 'undefined' || typeof qrcode === 'undefined') {
     el('h2', {}, 'A página não carregou direito'),
     el('p', { class: 'suave' }, 'Atualize a página. Se continuar, confira a internet.')));
 } else if (PAPEL === 'inicio') telaInicio();
-else if (PAPEL === 'apresentador') { iniciarApresentador(); preCarregarFotos('img/resposta.jpg', 'img/final.jpg'); }
+else if (PAPEL === 'apresentador') { iniciarApresentador(); preCarregarFotos('img/perguntas.jpg', 'img/resposta.jpg', 'img/final.jpg'); }
 else { iniciarCelular(); preCarregarFotos('img/entrar.jpg', 'img/espera.jpg'); }
