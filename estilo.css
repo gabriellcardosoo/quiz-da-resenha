@@ -364,6 +364,21 @@ body::after { width: 480px; height: 480px; bottom: -170px; right: -120px; backgr
 .slot-foto { display: grid; justify-items: center; padding-top: 18px; }
 .polaroide.foto-telao img { aspect-ratio: 860 / 1600; max-height: 62vh; }
 
+/* telão (resposta certa e final): conteúdo | foto */
+.com-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: 48px; align-items: center; }
+.lado-foto { display: grid; justify-items: center; padding-top: 18px; }
+.polaroide.foto-lado { width: min(100%, 300px, 40vh); animation-name: balancaDir; }
+@keyframes balancaDir { from { transform: rotate(4deg); } to { transform: rotate(1.5deg) translateY(-8px); } }
+
+/* celular (entrar e esperando): foto no meio da tela */
+.foto-cel { display: grid; justify-items: center; padding: 18px 0 8px; }
+.foto-cel .polaroide { width: min(72vw, 270px); }
+.polaroide.foto-quadrada img { aspect-ratio: 1600 / 1555; }
+
+@media (max-width: 1100px) {
+  .com-lado { grid-template-columns: 1fr; }
+  .lado-foto { padding-top: 34px; }
+}
 @media (max-width: 1200px) {
   .sala-telao.com-foto { grid-template-columns: minmax(260px, 400px) 1fr; }
   .slot-foto { grid-column: 1 / -1; }

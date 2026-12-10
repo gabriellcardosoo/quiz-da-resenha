@@ -124,11 +124,17 @@ const garrafa = (alto) => el('div', { html: svgGarrafa(alto, 'garrafa') });
 const garrafaMini = () => el('span', { class: 'garrafa-mini', html: svgGarrafa(26, 'garrafa-mini-svg') });
 const palco = (filho) => el('div', { class: 'palco' }, filho); // raios de luz girando atrás
 
+// Uma foto por tela. Cada tela usa a sua; as do jogo são baixadas antes para aparecerem na hora.
+const fotoUrl = (foto) => foto + '?v=' + (window.VERSAO_QUIZ || '');
+function preCarregarFotos(...fotos) {
+  for (const foto of fotos) { const img = new Image(); img.decoding = 'async'; img.src = fotoUrl(foto); }
+}
 function polaroide(foto = 'img/resenha.jpg', extra) {
   return el('figure', { class: 'polaroide' + (extra ? ' ' + extra : '') },
-    el('img', { src: foto + '?v=' + (window.VERSAO_QUIZ || ''), alt: 'Foto da galera da resenha', decoding: 'async' }),
+    el('img', { src: fotoUrl(foto), alt: 'Foto da galera da resenha', decoding: 'async' }),
     el('figcaption', {}, 'a resenha ✨'));
 }
+const fotoCelular = (foto, extra) => el('div', { class: 'foto-cel' }, polaroide(foto, extra));
 
 // Confete em canvas. modo "chuva" cai do alto; "canhao" sai dos dois cantos de baixo.
 function confete(modo = 'chuva', qtd = 140) {
@@ -749,7 +755,7 @@ function telaRespostaTelao() {
   }
   const ultima = H.atual + 1 >= H.jogo.length;
   montar(`h-r-${H.rodada}-${H.atual}`, (c) => {
-    c.append(topoH(), el('div', { class: 'tela larga' },
+    c.append(topoH(), el('div', { class: 'tela larga com-lado' }, el('div', {},
       el('div', { class: 'cabeca-perg' }, el('div', { class: 'rotulo' }, `Pergunta ${H.atual + 1} de ${H.jogo.length} · resposta certa`)),
       el('div', { class: 'texto-pergunta' }, q.texto),
       alternativasTelao(q, true, contagem),
@@ -758,7 +764,8 @@ function telaRespostaTelao() {
         : 'Ninguém acertou essa! 😅'),
       el('div', { class: 'rodape-telao' },
         el('span', { class: 'espaco' }),
-        el('button', { class: 'botao grande', onclick: proxima }, ultima ? ['Ver quem mais acertou ', garrafaMini()] : 'Próxima pergunta →'))));
+        el('button', { class: 'botao grande', onclick: proxima }, ultima ? ['Ver quem mais acertou ', garrafaMini()] : 'Próxima pergunta →'))),
+      el('div', { class: 'lado-foto' }, polaroide('img/resposta.jpg', 'foto-lado'))));
     requestAnimationFrame(() => requestAnimationFrame(() => {
       c.querySelectorAll('.preenche').forEach((p) => { p.style.width = p.dataset.w + '%'; });
     }));
@@ -775,7 +782,7 @@ function telaFinalTelao() {
       confete('canhao', 220);
       setTimeout(() => confete('chuva', 160), 1300);
     }
-    c.append(topoH(), el('div', { class: 'tela media centro pilha' },
+    c.append(topoH(), el('div', { class: 'tela larga com-lado' }, el('div', { class: 'centro pilha' },
     palco(garrafa(170)),
     el('div', { class: 'rotulo' }, 'Quem mais acertou'),
     el('div', { class: 'vencedor' + (primeiros.length ? ' brilho' : '') },
@@ -785,7 +792,8 @@ function telaFinalTelao() {
     listaRanking(lista, total),
     el('div', { class: 'linha', style: 'justify-content:center' },
       el('button', { class: 'botao fantasma', onclick: jogarDeNovo }, '↺ Jogar de novo'),
-      el('a', { class: 'botao discreto', href: location.pathname }, 'Página inicial'))));
+      el('a', { class: 'botao discreto', href: location.pathname }, 'Página inicial'))),
+    el('div', { class: 'lado-foto' }, polaroide('img/final.jpg', 'foto-lado'))));
   });
 }
 
@@ -953,6 +961,7 @@ function telaEntrar() {
       el('input', { id: 'meu-nome', class: 'campo', maxlength: 20, placeholder: 'Como a galera te chama', autocomplete: 'nickname', required: true }),
       el('button', { class: 'botao bloco', type: 'submit' }, 'Entrar')),
     el('p', { class: 'suave pequeno', id: 'ja-entraram' }),
+    fotoCelular('img/entrar.jpg'),
     rodapeC())),
   (c) => {
     $('#titulo-sala', c).textContent = E.titulo;
@@ -975,6 +984,7 @@ function telaEsperaC() {
     el('div', { id: 'meu-avatar', style: 'display:flex;justify-content:center' }),
     el('h2', { class: 'dourado', id: 'ola', style: 'font-size:2rem' }),
     el('p', { class: 'suave' }, 'Aguarde o quiz começar. Deixe esta tela aberta e fique de olho no telão.'),
+    fotoCelular('img/espera.jpg', 'foto-quadrada'),
     el('div', { class: 'cartao' },
       el('div', { class: 'rotulo', id: 'qtd' }),
       el('div', { class: 'pessoas centro', id: 'pessoas', style: 'margin-top:12px' })),
@@ -1067,5 +1077,5 @@ if (typeof mqtt === 'undefined' || typeof qrcode === 'undefined') {
     el('h2', {}, 'A página não carregou direito'),
     el('p', { class: 'suave' }, 'Atualize a página. Se continuar, confira a internet.')));
 } else if (PAPEL === 'inicio') telaInicio();
-else if (PAPEL === 'apresentador') iniciarApresentador();
-else iniciarCelular();
+else if (PAPEL === 'apresentador') { iniciarApresentador(); preCarregarFotos('img/resposta.jpg', 'img/final.jpg'); }
+else { iniciarCelular(); preCarregarFotos('img/entrar.jpg', 'img/espera.jpg'); }
