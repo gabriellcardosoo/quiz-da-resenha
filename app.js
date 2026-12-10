@@ -244,6 +244,9 @@ async function manterTelaLigada() {
   } catch { /* o aparelho não deixou: segue normal */ }
 }
 document.addEventListener('visibilitychange', () => { if (PAPEL !== 'inicio') manterTelaLigada(); });
+// Botão "voltar" do navegador: ele mostra a página congelada como estava (ex.: "Conectando…" travado
+// e a conexão já fechada). Recarrega para montar tudo de novo; o jogo está guardado no navegador.
+window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 function copiar(texto) {
   if (navigator.clipboard && window.isSecureContext) {
